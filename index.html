@@ -1,4 +1,4 @@
-        <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -13,6 +13,7 @@
             <div class="texto-header">
                 <h1>Ajedrez Nica Accesible</h1>
                 <p>Promoviendo el ajedrez para personas con discapacidad visual en Nicaragua.</p>
+                <p id="saludo-fecha" role="status" aria-live="polite">Gracias por estar aquí, bienvenido.</p>
             </div>
             <img src="Imagen/Logoblanco.jpg" alt="Logo del administrador de la página con el apellido Leyton, donde la letra L es una pieza de rey y la base forma un caballo de ajedrez en posición horizontal" class="logo">
         </div>
@@ -23,7 +24,6 @@
             <li><a href="index.html">Inicio</a></li>
             <li><a href="tutoriales.html">Aprender a Jugar</a></li>
             <li><a href="torneos.html">Torneos</a></li>
-            <li><a href="mailto:chessleyton@gmail.com">Contacto: chessleyton@gmail.com. Pulsa Enter para enviarnos un correo directo.</a></li>
         </ul>
     </nav>
 
@@ -142,15 +142,30 @@
 
     <footer>
         <hr>
-        
-        <section style="text-align: center; margin: 20px 0;">
-            <div id="visitas" role="status" aria-live="polite">
-                Cargando contador de visitas...
-            </div>
-        </section>
 
         <script>
             window.addEventListener('load', function() {
+                const ahora = new Date();
+                const hora = ahora.getHours();
+                let saludoHora = 'Buenas noches';
+
+                if (hora < 12) {
+                    saludoHora = 'Buenos días';
+                } else if (hora < 18) {
+                    saludoHora = 'Buenas tardes';
+                }
+
+                const fechaFormateada = ahora.toLocaleDateString('es-ES', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const textoBase = 'Gracias por estar aquí, bienvenido. ' + saludoHora + '. Hoy es ' + fechaFormateada + '.';
+                const contenedorSaludo = document.getElementById('saludo-fecha');
+                contenedorSaludo.textContent = textoBase;
+
                 const MI_URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbz4183Oc_xz3dC65RUgy_NvZ9aurdzny17QUKasHtcf1tt5MOHZMWtUQMwOAu3asZly/exec';
                 fetch(MI_URL_APPS_SCRIPT)
                     .then(function(response) {
@@ -160,10 +175,10 @@
                         return response.text();
                     })
                     .then(function(data) {
-                        document.getElementById('visitas').innerText = "Visitantes: " + data.trim();
+                        contenedorSaludo.textContent = textoBase + ' ' + data.trim() + ' visitantes nos han visitado.';
                     })
                     .catch(function() {
-                        document.getElementById('visitas').innerText = "Contador en mantenimiento";
+                        contenedorSaludo.textContent = textoBase;
                     });
             });
         </script>
@@ -181,4 +196,4 @@
     </footer>
 
 </body>
-</html>                                                                        
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
