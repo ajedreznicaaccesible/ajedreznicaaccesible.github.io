@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+            <!DOCTYPE html>
 <html lang="es">
-                                                                        <head>
-<meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajedrez Nica Accesible - Inicio</title>
     <link rel="stylesheet" href="Estilos.css">
@@ -47,6 +47,15 @@
                 <li><strong>Divulgación y Concientización:</strong> Dar a conocer el ajedrez adaptado en Nicaragua y el mundo, demostrando con orgullo que las personas ciegas sí podemos jugar y competir al máximo nivel.</li>
                 <li><strong>Clases de Ajedrez:</strong> Enseñanza y perfeccionamiento del juego adaptado.</li>
                 <li><strong>Competencia:</strong> Organización de torneos.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Torneos</h2>
+            <ul>
+                <li><a href="https://chess-results.com/tnr1575596.aspx?lan=2" target="_blank" rel="noopener noreferrer">II Torneo virtual para ciegos 2027. Pulsa Enter para abrir.</a></li>
             </ul>
         </section>
 
@@ -168,7 +177,7 @@
                 const contenedorSaludo = document.getElementById('saludo-fecha');
                 contenedorSaludo.textContent = textoBase;
 
-                const MI_URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbz4183Oc_xz3dC65RUgy_NvZ9aurdzny17QUKasHtcf1tt5MOHZMWtUQMwOAu3asZly/exec';
+                const MI_URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbyzoIx5tJH5jJOR17tCGXgZ3JRY7IKZP7OYvjK4qH-wLm9IcNgzS6DZ6TWPp1nxmHLPdQ/exec';
                 fetch(MI_URL_APPS_SCRIPT)
                     .then(function(response) {
                         if (!response.ok) {
@@ -177,7 +186,7 @@
                         return response.text();
                     })
                     .then(function(data) {
-                        contenedorSaludo.textContent = textoBase + ' ' + data.trim() + ' visitantes nos han visitado.';
+                        contenedorSaludo.textContent = textoBase + ' Se han registrado ' + data.trim() + ' visitas.';
                     })
                     .catch(function() {
                         contenedorSaludo.textContent = textoBase;
@@ -186,16 +195,16 @@
         </script>
 
         <p><strong>Nuestras Redes Sociales:</strong></p>
-        <div class="lista-redes">
+        <div class="lista-redes"> 
             <p><a href="https://www.facebook.com/profile.php?id=61571140864017" target="_blank" rel="noopener noreferrer">Facebook de Ajedrez Nica Accesible.</a></p>
             <p><a href="https://youtube.com/@ajedreznicaaccesible4885?si=l-3C27L0MphMcUZi" target="_blank" rel="noopener noreferrer">Canal de YouTube de Ajedrez Nica Accesible.</a></p>
             <p><a href="https://www.tiktok.com/@ajedreznicaaccesible?_t=ZM-90GqmhPbL2q&_r=1" target="_blank" rel="noopener noreferrer">TikTok de Ajedrez Nica Accesible.</a></p>
             <p><a href="https://whatsapp.com/channel/0029Vb62zzILY6d75ZgBw02C" target="_blank" rel="noopener noreferrer">Canal de WhatsApp de Ajedrez Nica Accesible.</a></p>
         </div>
         <br>
-                                                                                                                    <p>Desarrollado por: Jairo Oswaldo Leyton Calderón</p>
+        <p>Desarrollado por: Jairo Oswaldo Leyton Calderón</p>
         <p>© 2026 Ajedrez Nica Accesible</p>
     </footer>
 
 </body>
-</html>                                                                        
+</html>
